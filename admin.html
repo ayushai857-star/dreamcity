@@ -1,0 +1,41 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="stylesheet" href="./style.css"><title>Admin · Dream City</title><meta name="robots" content="noindex"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body class="admin">
+<div id="note" hidden></div>
+<form id="login" class="panel" hidden><h1>Admin Login</h1>
+  <label>Username या email<input id="user" required autocomplete="username"></label>
+  <label>Password<input id="pass" type="password" required autocomplete="current-password"></label>
+  <button class="primary">Login</button><button type="button" id="forgot">Password भूल गए?</button><p class="msg" id="loginMsg"></p></form>
+<form id="reset" class="panel" hidden><h1>नया Password</h1>
+  <label>नया password (कम से कम 8)<input id="newPass" type="password" minlength="8" required autocomplete="new-password"></label>
+  <button class="primary">Save</button><p class="msg" id="resetMsg"></p></form>
+<main id="app" hidden>
+  <aside class="panel">
+    <div class="row"><button id="new" class="primary">＋ नया member</button><button id="logout">Logout</button></div>
+    <input id="filter" type="search" placeholder="username खोजें">
+    <label class="check"><input type="checkbox" id="vipOnly">सिर्फ़ VIP</label>
+    <div id="list"></div>
+    <h3>Plots <small id="count"></small></h3><div id="plots"></div>
+  </aside>
+  <section id="preview"></section>
+  <form id="editor" class="panel">
+    <label>Instagram username<input name="username" required maxlength="31"></label>
+    <label>Category<input name="category" list="cats" value="Member" maxlength="30"></label>
+    <datalist id="cats"><option>Member</option><option>Creator</option><option>Friend</option><option>Family</option></datalist>
+    <label class="check"><input type="checkbox" name="vip">⭐ VIP member</label>
+    <label>Plot (65–80 VIP area)<select name="plot"></select></label>
+    <label>Size<select name="size"></select></label>
+    <label>Design<select name="style"></select></label>
+    <label>चौड़ाई <input type="range" name="w" min="5" max="13" step="0.5"></label>
+    <label>गहराई <input type="range" name="d" min="5" max="10" step="0.5"></label>
+    <label>मंज़िलें <input type="range" name="floors" min="1" max="4" step="1"></label>
+    <div class="row"><label>दीवार<input type="color" name="wall"></label><label>छत<input type="color" name="roofColor"></label><label>दरवाज़ा<input type="color" name="door"></label><label>Trim<input type="color" name="trim"></label></div>
+    <label>Material<select name="material"><option value="plaster">Plaster</option><option value="brick">Brick</option><option value="stone">Stone</option><option value="wood">Wood</option></select></label>
+    <label>Roof<select name="roof"><option value="flat">Flat</option><option value="gable">Gable</option><option value="hip">Hip</option><option value="dome">Dome</option></select></label>
+    <label>Windows<select name="windows"><option value="wide">Wide</option><option value="tall">Tall</option><option value="arched">Arched</option></select></label>
+    <div class="grid"><label class="check"><input type="checkbox" name="balcony">Balcony</label><label class="check"><input type="checkbox" name="garden">Garden</label><label class="check"><input type="checkbox" name="garage">Garage</label><label class="check"><input type="checkbox" name="lights">Lights</label><label class="check"><input type="checkbox" name="fence">Fence</label><label class="check"><input type="checkbox" name="fountain">Fountain</label><label class="check"><input type="checkbox" name="pool">Pool</label></div>
+    <label class="check"><input type="checkbox" name="is_public" checked>🌍 Public city में दिखाएँ</label>
+    <button class="primary">Save</button>
+    <div class="row"><button type="button" id="unassign">घर हटाएँ</button><button type="button" id="del" class="danger">Member delete</button></div>
+    <p class="msg" id="msg"></p>
+  </form>
+</main>
+<script type="module" src="./admin.js"></script></body></html>
